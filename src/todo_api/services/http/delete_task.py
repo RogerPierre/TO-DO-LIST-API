@@ -10,4 +10,4 @@ def DeleteTask(id: int):
             print(u)
             del db[i]
             return
-    raise HTTPException(status_code=404, detail="Tarefa não encontrada.")
+    raise HTTPException(status_code=404, detail='Tarefa não encontrada.')

@@ -6,8 +6,8 @@ from todo_api import routerTask
 app = FastAPI()
 
 
-##rota raiz
+# rota raiz
 app.include_router(router=root)
 
-##rota de tarefas
-app.include_router(router=routerTask, prefix="/tarefas")
+# rota de tarefas
+app.include_router(router=routerTask, prefix='/tarefas')

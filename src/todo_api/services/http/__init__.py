@@ -5,9 +5,9 @@ from .post_task import PostTask
 from .put_task import PutTask
 
 __all__ = [
-    "DeleteTask",
-    "GetTask",
-    "GetTaskById",
-    "PostTask",
-    "PutTask",
+    'DeleteTask',
+    'GetTask',
+    'GetTaskById',
+    'PostTask',
+    'PutTask',
 ]

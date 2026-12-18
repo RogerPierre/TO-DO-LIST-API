@@ -8,4 +8,4 @@ def GetTaskById(id: int):
     for task in db:
         if task.id == id:
             return task
-    raise HTTPException(status_code=404, detail="Tarefa não encontrada.")
+    raise HTTPException(status_code=404, detail='Tarefa não encontrada.')

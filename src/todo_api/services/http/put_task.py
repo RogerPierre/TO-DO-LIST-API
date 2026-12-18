@@ -16,4 +16,4 @@ def PutTask(id: int, task: TaskSquema):
 
             return Task_updated
 
-    raise HTTPException(status_code=404, detail="Tarefa não encontrada.")
+    raise HTTPException(status_code=404, detail='Tarefa não encontrada.')
