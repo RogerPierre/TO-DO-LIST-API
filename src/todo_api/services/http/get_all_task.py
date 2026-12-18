@@ -1,6 +1,9 @@
-from todo_api.repository.InMemoryDB import db
+from datetime import date, datetime
+
 from fastapi import HTTPException
-from datetime import date,datetime
+
+from todo_api.repository.in_memory_db import db
+
 # servico para a requisição http get em lista
 
 def GetTask(

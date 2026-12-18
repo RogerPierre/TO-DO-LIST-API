@@ -1,5 +1,8 @@
-from todo_api.repository.InMemoryDB import db
 from fastapi import HTTPException
+
+from todo_api.repository.in_memory_db import db
+
+
 #serviço http de get pelo id
 def GetTaskById(id:int): 
     for task in db:

@@ -1,6 +1,5 @@
-
-from todo_api.repository.InMemoryDB import db
-from ...squemas.taskSquema import TaskSquema,TaskDB
+from todo_api.repository.in_memory_db import db
+from todo_api.squemas.task_squema import TaskDB, TaskSquema
 
 
 #serviço http de post de tarefa

@@ -1,7 +1,10 @@
-from todo_api.repository.InMemoryDB import db
-from todo_api.squemas.taskSquema import TaskSquema,TaskDB
-from fastapi import HTTPException
 from datetime import datetime
+
+from fastapi import HTTPException
+
+from todo_api.repository.in_memory_db import db
+from todo_api.squemas.task_squema import TaskDB, TaskSquema
+
 
 #serviço http de put
 def PutTask(id:int,task:TaskSquema):
@@ -9,7 +12,7 @@ def PutTask(id:int,task:TaskSquema):
         if u.id==id:
 
             Task_updated=TaskDB(id=id,**task.model_dump())
-            Task_updated.data_atualizacao=datetime.today()
+            Task_updated.data_atualizacao=datetime.now()
             db[i]=Task_updated
 
             return Task_updated

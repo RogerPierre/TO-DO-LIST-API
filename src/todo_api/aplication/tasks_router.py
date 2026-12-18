@@ -1,35 +1,43 @@
-from fastapi import APIRouter,Query
-from todo_api import PostTask,GetTaskById,GetTask,DeleteTask,PutTask,TaskSquema
-from typing import Annotated
 from datetime import date
+from typing import Annotated
 
-from todo_api.squemas.taskSquema import TaskDB
+from fastapi import APIRouter, Query
+
+from todo_api.services.http import (
+    DeleteTask,
+    GetTask,
+    GetTaskById,
+    PostTask,
+    PutTask,
+)
+from todo_api.squemas import TaskSquema
+
 routerTask=APIRouter()
 
 @routerTask.get("/", status_code=200)
 def GetAll(
-    concluida:Annotated[bool,
+    concluida:Annotated[bool|None,
         Query( title="Concluida",
               description="Un valor booleano."
         )
     ]=None,
-    tag:Annotated[str,
+    tag:Annotated[str|None,
         Query( title="tag",
                   description="Un valor str."
             )
         ]=None,
-    titulo:Annotated[str,
+    titulo:Annotated[str|None,
         Query( title="titulo",
             description="Un valor str."
             )
         ]=None,
-    ordenar_por:Annotated[str,
+    ordenar_por:Annotated[str|None,
         Query( title="campo",
                description="Un valor str."
             )
         ]=None,
     
-    ordem:Annotated[str,
+    ordem:Annotated[str|None,
         Query( title="ordem",
                 description="Pode ser asc ou desc"
             )
@@ -44,12 +52,12 @@ def GetAll(
                               description="Um valor inteiro"
                         )
                     ]=10,
-    data_inicio:Annotated[date,
+    data_inicio:Annotated[date|None,
                         Query( title="data inicio",
                               description="Um valor do tipo date(datetime)"
                         )
                     ]=None,
-    data_fim:Annotated[date,
+    data_fim:Annotated[date|None,
                         Query( title="data fim",
                               description="Um valor do tipo date(datetime)"
                         )
