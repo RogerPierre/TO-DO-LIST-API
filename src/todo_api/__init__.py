@@ -1,7 +1,15 @@
-from .squemas import *
-from .services.http import *
-from .aplication import *
+from .aplication import router, routerTask
+from .services.http import DeleteTask, GetTask, GetTaskById, PostTask, PutTask
+from .squemas import TaskDB, TaskSquema
 
-
-def main() -> None:
-    print("Hello from to-do-list-api!")
+__all__ = [
+    'DeleteTask',
+    'GetTask',
+    'GetTaskById',
+    'PostTask',
+    'PutTask',
+    'TaskDB',
+    'TaskSquema',
+    'router',
+    'routerTask',
+]
