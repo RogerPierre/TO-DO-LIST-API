@@ -890,15 +890,15 @@ source = { editable = "." }
 dependencies = [
     { name = "anyio" },
     { name = "fastapi", extra = ["standard"] },
-    { name = "ruff" },
+    { name = "httpx2" },
     { name = "starlette" },
 ]
 
 [package.dev-dependencies]
 dev = [
-    { name = "httpx2" },
     { name = "pytest" },
     { name = "pytest-cov" },
+    { name = "ruff" },
     { name = "taskipy" },
 ]
 
@@ -906,15 +906,15 @@ dev = [
 requires-dist = [
     { name = "anyio", specifier = ">=4.15.1" },
     { name = "fastapi", extras = ["standard"], specifier = ">=0.141.1" },
-    { name = "ruff", specifier = ">=0.17.8" },
+    { name = "httpx2", specifier = ">=2.13.1" },
     { name = "starlette", specifier = ">=1.7.0" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "httpx2", specifier = ">=2.13.1" },
     { name = "pytest", specifier = ">=9.1.1" },
     { name = "pytest-cov", specifier = ">=7.1.0" },
+    { name = "ruff", specifier = ">=0.17.8" },
     { name = "taskipy", specifier = ">=1.14.1" },
 ]
 
