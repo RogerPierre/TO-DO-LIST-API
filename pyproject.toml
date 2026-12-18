@@ -25,4 +25,11 @@ build-backend = "uv_build"
 dev = [
     "httpx2>=2.13.1",
     "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "taskipy>=1.14.1",
 ]
+[tool.taskipy.tasks]
+lint = 'ruff check'
+format = 'ruff format'
+run = 'fastapi dev src/main.py --port 8080'
+test = 'pytest -s -x --cov=src -vv'
