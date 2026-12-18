@@ -1,5 +1,7 @@
 import pytest
-from src.todo_api.squemas.taskSquema import TaskDB
+
+from todo_api.squemas.task_squema import TaskDB
+
 # funções auxiliares-----------------------------
     
 
@@ -23,7 +25,7 @@ async def teste_api_retorna_todas_tarefas_cadastradas(client,popular_database):
 @pytest.mark.anyio
 async def teste_api_response_respeita_modelo(client,popular_database):
     res=await client.get("/tarefas/")
-    task=TaskDB.model_validate(res.json()["dados"][0])
+    TaskDB.model_validate(res.json()["dados"][0])
 
 
 
@@ -146,7 +148,7 @@ async def teste_api_exclusao_tarefa_existente(client,popular_database):
 @pytest.mark.anyio
 async def teste_api_tarefa_existente_excluida_aparece_lista(client,popular_database):
     #verificar se a tarefa existe
-    res_get_f= await client.get(f"/tarefas/")
+    res_get_f= await client.get("/tarefas/")
     
     assert res_get_f.json()['dados'][0]['id']==1
 
@@ -154,7 +156,7 @@ async def teste_api_tarefa_existente_excluida_aparece_lista(client,popular_datab
     await client.delete(f"/tarefas/{1}")
 
     #verificar se a tarefa nao existe
-    res_get_l= await client.get(f"/tarefas/")
+    res_get_l= await client.get("/tarefas/")
     assert res_get_l.json()['dados'][0]['id']!=1
 @pytest.mark.anyio
 async def teste_api_exclusao_codigo_404(client,popular_database):
@@ -180,25 +182,25 @@ async def teste_api_exclusao_tarefa_inexistente_retorna_404(client,popular_datab
 
 @pytest.mark.anyio
 async def teste_api_filtrar_tarefas_por_Status_Concluida(client,popular_database):
-    res=await client.get(f"/tarefas/?concluida=true")
+    res=await client.get("/tarefas/?concluida=true")
     for task in res.json()['dados']:
         assert task['concluida'] is True,f"Erro: A tarefa {task['id']} não está concluída, mas foi retornada na filtragem por status concluída."
 
 
 @pytest.mark.anyio
 async def teste_api_filtrar_tarefas_por_Status_Nao_Concluida(client,popular_database):
-    res=await client.get(f"/tarefas/?concluida=false")
+    res=await client.get("/tarefas/?concluida=false")
     for task in res.json()['dados']:
         assert task['concluida'] is False,f"Erro: A tarefa {task['id']} está concluída, mas foi retornada na filtragem por status não concluída."
 
 @pytest.mark.anyio
 async def teste_api_filtrar_tarefas_por_Tag(client,popular_database):
-    res=await client.get(f"/tarefas/?tag=python")
+    res=await client.get("/tarefas/?tag=python")
     for task in res.json()['dados']:
         assert "python" in task['tags'],f"Erro: A tarefa {task['id']} não possui a tag 'python', mas foi retornada na filtragem por tag."
 @pytest.mark.anyio
 async def teste_api_filtrar_tarefas_por_Titulo(client,popular_database):
-    res=await client.get(f"/tarefas/?titulo=python/")
+    res=await client.get("/tarefas/?titulo=python/")
     for task in res.json()['dados']:
         assert "python" in task['titulo'],f"Erro: A tarefa {task['id']} não contem o termo 'python', mas foi retornada na filtragem por titulo."
 
@@ -206,7 +208,7 @@ async def teste_api_filtrar_tarefas_por_Titulo(client,popular_database):
 # testes Metodo:Filtros-combinados------------------------------
 @pytest.mark.anyio
 async def teste_api_filtrar_tarefas_por_Titulo_e_Tag(client,popular_database):
-    res=await client.get(f"/tarefas/?concluida=false&tag=python")
+    res=await client.get("/tarefas/?concluida=false&tag=python")
     print(res.status_code)
     for task in res.json()['dados']:
         assert task['concluida'] is False,f"Erro: A tarefa {task['id']} está concluída, mas foi retornada na filtragem por status não concluída."

@@ -1,7 +1,9 @@
 import pytest
 from httpx import ASGITransport, AsyncClient
-from todo_api.repository.InMemoryDB import db
+
 from main import app
+from todo_api.repository.in_memory_db import db
+
 
 @pytest.fixture(autouse=True)
 def limpar_db():
