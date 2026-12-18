@@ -2,14 +2,14 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query
 
-from todo_api.services.http import (
+from app.services.http import (
     DeleteTask,
     GetTask,
     GetTaskById,
     PostTask,
     PutTask,
 )
-from todo_api.squemas import TaskFilterParams, TaskSquema
+from app.squemas import TaskFilterParams, TaskSquema
 
 routerTask = APIRouter()
 

@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 
-from todo_api import router as root
-from todo_api import routerTask
+from app import router as root
+from app import routerTask
 
 app = FastAPI()
 

@@ -1,6 +1,6 @@
 from fastapi import HTTPException
 
-from todo_api.repository.in_memory_db import db
+from app.ORM.in_memory_db import db
 
 
 # servico para a requisição http delete

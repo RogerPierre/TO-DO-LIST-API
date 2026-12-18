@@ -2,8 +2,8 @@ from datetime import datetime
 
 from fastapi import HTTPException
 
-from todo_api.repository.in_memory_db import db
-from todo_api.squemas import TaskFilterParams
+from app.ORM.in_memory_db import db
+from app.squemas import TaskFilterParams
 
 # servico para a requisição http get em lista
 
