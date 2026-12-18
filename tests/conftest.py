@@ -3,8 +3,8 @@ from http import HTTPStatus
 import pytest
 from httpx import ASGITransport, AsyncClient
 
-from main import app
-from todo_api.repository.in_memory_db import db
+from app.main import app
+from app.ORM.in_memory_db import db
 
 
 @pytest.fixture(autouse=True)
