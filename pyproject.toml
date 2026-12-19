@@ -1,5 +1,5 @@
 [project]
-name = "todo_api"
+name = "app"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -11,6 +11,7 @@ dependencies = [
     "anyio>=4.15.1",
     "fastapi[standard]>=0.141.1",
     "httpx2>=2.13.1",
+    "sqlalchemy>=2.1.10",
     "starlette>=1.7.0",
 ]
 
