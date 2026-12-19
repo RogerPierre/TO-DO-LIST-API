@@ -2,8 +2,8 @@ from datetime import datetime
 
 from fastapi import HTTPException
 
-from app.ORM.in_memory_db import db
-from app.squemas.task_squema import TaskDB, TaskSquema
+from app.database.in_memory_db import db
+from src.app.squemas.task_squema import TaskDB, TaskSquema
 
 
 # serviço http de put

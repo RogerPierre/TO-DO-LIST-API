@@ -1,6 +1,6 @@
 from fastapi import HTTPException
 
-from app.ORM.in_memory_db import db
+from app.database.in_memory_db import db
 
 
 # serviço http de get pelo id

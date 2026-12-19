@@ -2,14 +2,14 @@ from typing import Annotated
 
 from fastapi import APIRouter, Query
 
-from app.services.http import (
+from src.app.services.http import (
     DeleteTask,
     GetTask,
     GetTaskById,
     PostTask,
     PutTask,
 )
-from app.squemas import TaskFilterParams, TaskSquema
+from src.app.squemas import TaskFilterParams, TaskSquema
 
 routerTask = APIRouter()
 
