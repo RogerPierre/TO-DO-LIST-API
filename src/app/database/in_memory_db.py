@@ -1,4 +1,4 @@
-from app.squemas.task_squema import TaskDB
+from src.app.squemas.task_squema import TaskDB
 
 # inicialização do banco de dados em memoria
 db: list[TaskDB] = []
