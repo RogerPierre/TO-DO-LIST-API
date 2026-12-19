@@ -3,8 +3,8 @@ from http import HTTPStatus
 import pytest
 from httpx import ASGITransport, AsyncClient
 
-from app.main import app
-from app.ORM.in_memory_db import db
+from src.app.main import app
+from app.database.in_memory_db import db
 
 
 @pytest.fixture(autouse=True)

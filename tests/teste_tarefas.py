@@ -2,7 +2,7 @@ from http import HTTPStatus
 
 import pytest
 
-from app.squemas.task_squema import TaskDB
+from src.app.squemas.task_squema import TaskDB
 
 TOTAL_TAREFAS_POPULAR = 3
 
